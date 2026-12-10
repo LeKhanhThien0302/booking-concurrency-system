@@ -1,0 +1,15 @@
+{
+  "name": "booking-concurrency-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Booking Concurrency System with Next.js (Frontend) and Express + Prisma + PostgreSQL (Backend)",
+  "scripts": {
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:backend": "npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "typecheck": "npm --prefix backend run typecheck && npm --prefix frontend run typecheck"
+  }
+}

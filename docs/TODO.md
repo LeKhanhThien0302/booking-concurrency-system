@@ -8,20 +8,20 @@ Tài liệu này tổng hợp định hướng công nghệ và danh sách các 
 
 | Mảng | Framework / Thư viện | Ngôn ngữ | Nhóm công ty thường tuyển | Lý do được ưu tiên |
 | --- | --- | --- | --- | --- |
-| **Frontend** | React (ReactJS) | TypeScript / JavaScript | Hầu hết công ty Product, Startup & Outsourcing | Dẫn đầu về nhu cầu tuyển dụng Frontend, hệ sinh thái thư viện cực lớn và dễ mở rộng. |
-| **Full-stack** | Next.js (App Router) | TypeScript / JavaScript | Startup, thương mại điện tử, SaaS | Hỗ trợ render phía server (SSR), tối ưu tốc độ tải trang, SEO tốt và xây dựng được cả UI lẫn API trong cùng một dự án. |
-
-> **Gợi ý bổ sung cho bài toán Concurrency:** PostgreSQL (hỗ trợ Transaction & Row-level Lock mạnh mẽ), Prisma hoặc Drizzle ORM, và Redis (nếu muốn mở rộng sang Distributed Lock / giữ chỗ tạm thời có TTL).
+| **Frontend (`frontend/`)** | Next.js (App Router) + React + Tailwind CSS | TypeScript | Hầu hết công ty Product, Startup & Outsourcing | Dẫn đầu về nhu cầu tuyển dụng Frontend, hỗ trợ SSR/SEO tốt và hệ sinh thái lớn. |
+| **Backend (`backend/`)** | Node.js + Express + Prisma ORM + Zod | TypeScript | Startup, thương mại điện tử, SaaS | Đồng nhất ngôn ngữ TypeScript với Frontend, dễ kiểm soát Transaction & Row-level Lock với PostgreSQL. |
+| **Database** | PostgreSQL 16 (Docker Compose) | SQL | Phổ biến nhất cho hệ thống giao dịch | Hỗ trợ ACID Transaction, Pessimistic Lock (`SELECT ... FOR UPDATE`) và Unique Constraint mạnh mẽ. |
 
 ---
 
 ## 2. Danh sách công việc cần làm (Checklist)
 
 ### Giai đoạn 1: Khởi tạo dự án & Cấu hình môi trường
-- [ ] Khởi tạo dự án **Next.js + React + TypeScript** (App Router).
-- [ ] Cấu hình ESLint, Prettier, `.gitignore` và `.env.example`.
-- [ ] Tổ chức cấu trúc thư mục rõ ràng (`app/`, `components/`, `lib/`, `services/`, `types/`).
-- [ ] Thiết lập kết nối cơ sở dữ liệu (PostgreSQL) và ORM (Prisma/Drizzle).
+- [x] Tách cấu trúc `frontend/` (Next.js + React + TypeScript) và `backend/` (Node.js + Express + TypeScript).
+- [x] Cấu hình `.gitignore`, `.editorconfig`, `.env.example` và `docker-compose.yml` cho PostgreSQL.
+- [x] Tổ chức cấu trúc thư mục rõ ràng (`backend/src/{config,lib,middlewares,routes}`, `frontend/src/{app,lib}`).
+- [x] Thiết lập kết nối cơ sở dữ liệu (PostgreSQL) và Prisma ORM (`backend/prisma/schema.prisma`).
+- [ ] Chạy `docker compose up -d` và chạy migration lần đầu (`prisma migrate dev`).
 
 ### Giai đoạn 2: Thiết kế dữ liệu & Luồng nghiệp vụ Booking
 - [ ] Thiết kế schema cơ sở dữ liệu:
