@@ -21,7 +21,7 @@ Tài liệu này tổng hợp định hướng công nghệ và danh sách các 
 - [x] Cấu hình `.gitignore`, `.editorconfig`, `.env.example` và `docker-compose.yml` cho PostgreSQL.
 - [x] Tổ chức cấu trúc thư mục rõ ràng (`backend/src/{config,lib,middlewares,routes}`, `frontend/src/{app,lib}`).
 - [x] Thiết lập kết nối cơ sở dữ liệu (PostgreSQL) và Prisma ORM (`backend/prisma/schema.prisma`).
-- [ ] Chạy `docker compose up -d` và chạy migration lần đầu (`prisma migrate dev`).
+- [x] Chạy `docker compose up -d` và chạy migration lần đầu (`prisma migrate dev`).
 
 ### Giai đoạn 2: Thiết kế dữ liệu & Luồng nghiệp vụ Booking
 - [ ] Thiết kế schema cơ sở dữ liệu:
